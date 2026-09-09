@@ -70,6 +70,9 @@ in {
       cleanup = "zap";
       upgrade = true;
     };
+    brews = [
+      "mq"
+    ];
   };
 
   nix.nixPath = ["darwin=/etc/${config.environment.etc.darwin.target}"];

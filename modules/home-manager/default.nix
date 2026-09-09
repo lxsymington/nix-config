@@ -58,7 +58,7 @@ in {
       nghttp2
       nix-prefetch-git
       mcp-nixos
-      inputs.mq.packages.${pkgs.stdenv.hostPlatform.system}.mq
+      # inputs.mq.packages.${pkgs.stdenv.hostPlatform.system}.mq
       nil
       nixd
       pandoc

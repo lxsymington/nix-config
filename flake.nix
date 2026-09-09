@@ -63,10 +63,12 @@
       url = "github:ogulcancelik/herdr";
     };
 
+    /*
     mq = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:harehare/mq";
     };
+    */
 
     pisces = {
       url = "github:laughedelic/pisces";
@@ -89,6 +91,13 @@
     };
 
     /*
+       nushell = {
+      url = "github:nushell/nushell?dir=scripts/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    */
+
+    /*
        opencode = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:anomalyco/opencode";
@@ -109,12 +118,12 @@
     herdr,
     home-manager,
     lxs-nvim,
-    mq,
     nh,
     nix-index-database,
     nixos-wsl,
     nixpkgs,
     nur,
+    # nushell,
     self,
     stylix,
     ...
@@ -146,6 +155,7 @@
         nh.overlays.default
         lxs-nvim.overlays.default
         herdr.overlays.default
+        # nushell.overlays.default
       ];
     });
 

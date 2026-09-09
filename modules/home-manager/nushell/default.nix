@@ -9,8 +9,7 @@
         ll = "ls -l";
         la = "ls -a";
         lla = "ls -la";
-        nu-open = "open";
-        open = "^open";
+        sys_open = "^open";
       };
       configFile = {
         text = ''

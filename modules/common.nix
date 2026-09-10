@@ -53,6 +53,9 @@ in {
       inputs.mergiraf
       tokei
 
+      # Code review TUI
+      inputs.tuicr.packages.${pkgs.stdenv.hostPlatform.system}.default
+
       # AI agent tools
       mcp-nixos
       # inputs.mq.packages.${pkgs.stdenv.hostPlatform.system}.mq
@@ -130,7 +133,7 @@ in {
       slug = "crepuscular-dawn";
       scheme = "Crepuscular Dawn";
       author = "lxsymington";
-      variant = "dark";
+      variant = "light";
       # Default Background
       base00 = theme {colour = "background";};
       # Lighter Background (Used for status bars, line number and folding marks)

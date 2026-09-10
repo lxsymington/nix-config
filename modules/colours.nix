@@ -1,6 +1,6 @@
 {
   colour,
-  variant ? "dark",
+  variant ? "light",
   subVariant ? "standard",
 }: let
   colours = {

@@ -110,6 +110,11 @@
       url = "github:Fission-AI/OpenSpec";
     };
     */
+
+    tuicr = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:agavra/tuicr";
+    };
   };
 
   outputs = inputs @ {

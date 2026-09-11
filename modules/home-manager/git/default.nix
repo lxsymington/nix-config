@@ -161,6 +161,13 @@
         tag = {
           sort = "version:refname";
         };
+
+        url = {
+          "git@github.com" = {
+            insteadOf = "git@Seccl";
+            pushInsteadOf = "git@Seccl";
+          };
+        };
       };
 
       attributes = [

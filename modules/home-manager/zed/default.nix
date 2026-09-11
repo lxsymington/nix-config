@@ -66,21 +66,6 @@
           use_modifier_to_send = true;
         };
         agent_servers = {
-          opencode = {
-            default_config_options = {"mode" = "Architect";};
-            favorite_config_option_values = {
-              model = [
-                "github-copilot/gpt-5.4"
-                "github-copilot/gpt-5.3-codex"
-                "github-copilot/gemini-3-flash-preview"
-                "github-copilot/claude-opus-4.6"
-                "github-copilot/claude-haiku-4.5"
-                "github-copilot/claude-sonnet-4.6"
-                "github-copilot/gemini-3.1-pro-preview"
-              ];
-            };
-            type = "registry";
-          };
           github-copilot-cli = {
             favorite_config_option_values = {
               model = [
@@ -103,7 +88,6 @@
         agent_ui_font_size = lib.mkForce 12.0;
         auto_install_extensions = {
           colored-zed-icons-theme = true;
-          opencode = true;
           shhhed-theme = true;
           vitesse-theme-refined = true;
         };

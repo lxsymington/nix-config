@@ -58,9 +58,9 @@
       url = "git+https://codeberg.org/mergiraf/mergiraf";
     };
 
-    herdr = {
+    llm-agents = {
       inputs.nixpkgs.follows = "nixpkgs";
-      url = "github:ogulcancelik/herdr";
+      url = "github:numtide/llm-agents.nix";
     };
 
     /*
@@ -98,29 +98,16 @@
     */
 
     /*
-       opencode = {
-      inputs.nixpkgs.follows = "nixpkgs";
-      url = "github:anomalyco/opencode";
-    };
-    */
-
-    /*
        openspec = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:Fission-AI/OpenSpec";
     };
     */
-
-    tuicr = {
-      inputs.nixpkgs.follows = "nixpkgs";
-      url = "github:agavra/tuicr";
-    };
   };
 
   outputs = inputs @ {
     darwin,
     flake-parts,
-    herdr,
     home-manager,
     lxs-nvim,
     nh,
@@ -159,7 +146,6 @@
         nur.overlays.default
         nh.overlays.default
         lxs-nvim.overlays.default
-        herdr.overlays.default
         # nushell.overlays.default
       ];
     });

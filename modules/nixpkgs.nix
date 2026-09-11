@@ -2,7 +2,6 @@
   inputs,
   config,
   username,
-  pkgs,
   ...
 }: {
   nix = {
@@ -19,7 +18,7 @@
     };
 
     nixPath =
-      builtins.map
+      map
       (source: "${source}=/etc/${config.environment.etc.${source}.target}") [
         "home-manager"
         "nixpkgs"
@@ -49,6 +48,8 @@
       accept-flake-config = true;
       allowed-users = [username "root" "@admin" "@wheel"];
       experimental-features = ["nix-command" "flakes"];
+      extra-substituters = ["https://cache.numtide.com"];
+      extra-trusted-public-keys = ["niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="];
       system-features = ["benchmark" "big-parallel" "nixos-test" "kvm"];
       trusted-users = [username "root" "@admin" "@wheel"];
     };

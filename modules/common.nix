@@ -28,41 +28,43 @@ in {
     # list of acceptable shells in /etc/shells
     shells = with pkgs; [bash zsh fish nushell];
 
-    systemPackages = with pkgs; [
-      # standard toolset
-      uutils-coreutils-noprefix
-      curl
+    systemPackages = with pkgs;
+      [
+        # standard toolset
+        uutils-coreutils-noprefix
+        curl
 
-      # nix utils
-      nh
-      nixpkgs-fmt
+        # nix utils
+        nh
+        nixpkgs-fmt
 
-      # editor
-      lxs-nvim
-      zed-editor
+        # editor
+        lxs-nvim
+        zed-editor
 
-      # terminal multiplexer (herdr as tmux alternative)
-      herdr
+        # terminal multiplexer (herdr as tmux alternative)
+        herdr
 
-      # helpful shell stuff
-      ast-grep
-      difftastic
-      dum
-      jaq
-      just
-      inputs.mergiraf
-      tokei
+        # helpful shell stuff
+        ast-grep
+        difftastic
+        dum
+        jaq
+        just
+        inputs.mergiraf
+        tokei
 
-      # Code review TUI
-      inputs.tuicr.packages.${pkgs.stdenv.hostPlatform.system}.default
-
-      # AI agent tools
-      mcp-nixos
-      # inputs.mq.packages.${pkgs.stdenv.hostPlatform.system}.mq
-      rtk
-      # inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.opencode
-      # inputs.openspec.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
+        # AI agent tools
+        mcp-nixos
+        # inputs.mq.packages.${pkgs.stdenv.hostPlatform.system}.mq
+      ]
+      ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
+        ck
+        herdr
+        rtk
+        tuicr
+        zat
+      ]);
   };
 
   # bootstrap home manager using system config

@@ -9,7 +9,6 @@
     };
 
     ssh = {
-      enable = true;
       settings = {
         Personal = {
           hostname = "github.com";

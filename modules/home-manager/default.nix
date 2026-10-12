@@ -201,18 +201,21 @@ in {
     };
 
     ssh = {
+      enable = true;
       enableDefaultConfig = false;
-      settings."*" = {
-        ForwardAgent = false;
-        AddKeysToAgent = "no";
-        Compression = false;
-        ServerAliveInterval = 0;
-        ServerAliveCountMax = 3;
-        HashKnownHosts = false;
-        UserKnownHostsFile = "~/.ssh/known_hosts";
-        ControlMaster = "no";
-        ControlPath = "~/.ssh/master-%r@%n:%p";
-        ControlPersist = "no";
+      settings = {
+        "*" = {
+          AddKeysToAgent = lib.mkDefault "no";
+          Compression = lib.mkDefault false;
+          ControlMaster = lib.mkDefault "no";
+          ControlPath = lib.mkDefault "~/.ssh/master-%r@%n:%p";
+          ControlPersist = lib.mkDefault "no";
+          ForwardAgent = lib.mkDefault false;
+          HashKnownHosts = lib.mkDefault false;
+          ServerAliveCountMax = lib.mkDefault 3;
+          ServerAliveInterval = lib.mkDefault 0;
+          UserKnownHostsFile = lib.mkDefault "~/.ssh/known_hosts";
+        };
       };
     };
 

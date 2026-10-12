@@ -60,6 +60,7 @@ in {
       ]
       ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
         ck
+        claude-code
         herdr
         rtk
         tuicr

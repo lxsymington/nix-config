@@ -33,22 +33,28 @@
     };
 
     ssh = {
-      enable = true;
       settings = {
-        Seccl = {
-          hostname = "github.com";
-          forwardAgent = true;
-          identitiesOnly = true;
-          identityFile = "${homeDirectory}/.ssh/seccl_ed25519";
+        "github.com" = {
           AddKeysToAgent = "yes";
+          ForwardAgent = true;
+          IdentitiesOnly = true;
+          IdentityFile = "${homeDirectory}/.ssh/seccl_ed25519";
+          UseKeychain = "yes";
+        };
+        Seccl = {
+          AddKeysToAgent = "yes";
+          ForwardAgent = true;
+          Hostname = "github.com";
+          IdentitiesOnly = true;
+          IdentityFile = "${homeDirectory}/.ssh/seccl_ed25519";
           UseKeychain = "yes";
         };
         Personal = {
-          hostname = "github.com";
-          forwardAgent = true;
-          identitiesOnly = true;
-          identityFile = "${homeDirectory}/.ssh/personal_ed25519";
           AddKeysToAgent = "yes";
+          ForwardAgent = true;
+          Hostname = "github.com";
+          IdentitiesOnly = true;
+          IdentityFile = "${homeDirectory}/.ssh/personal_ed25519";
           UseKeychain = "yes";
         };
       };

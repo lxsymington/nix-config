@@ -12,6 +12,8 @@
         if test -e ${homeDirectory}/.seccl/env.sh -a -x ${homeDirectory}/.seccl/env.sh
           replay source ${homeDirectory}/.seccl/env.sh
         end
+
+        proto activate fish | source
       '';
       generateCompletions = true;
       plugins = [

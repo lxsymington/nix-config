@@ -16,7 +16,7 @@
     };
 
     systemPackages = with pkgs; [
-      # Node - Volta is used on Darwin
+      # Node - Proto is used on Darwin
       nodejs
     ];
   };

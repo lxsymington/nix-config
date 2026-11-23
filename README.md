@@ -20,7 +20,7 @@ useful for configuration.
 
 ### NodeJS
 Node is currently a bit of a pain to use with Nix, especially when using global
-private/scoped packages. Consequently, volta will be used to managed node
+private/scoped packages. Consequently, proto will be used to managed node
 dependencies.
 
 ### Notes
@@ -32,4 +32,3 @@ Programs/Applications not currently managed via Nix
  - Brave Browser
  - PriTunl
  - Docker
- - Volta*

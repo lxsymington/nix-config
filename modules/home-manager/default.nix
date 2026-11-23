@@ -74,7 +74,7 @@ in {
       tokei
       typescript
       uutils-coreutils-noprefix
-      volta
+      proto
       xh
       zed-editor
     ];
@@ -88,7 +88,7 @@ in {
     };
 
     sessionPath = [
-      "$VOLTA_HOME/bin"
+      "${config.home.homeDirectory}/.proto/tools/node/globals/bin"
       "${config.home.homeDirectory}/${GOBIN}"
       "${config.home.homeDirectory}/.local/bin"
     ];
@@ -97,8 +97,6 @@ in {
       EDITOR = "nvim";
       HISTTIMEFORMAT = "%F %T ";
       MANPAGER = "nvim +Man!";
-      VOLTA_FEATURE_PNPM = 1;
-      VOLTA_HOME = "${config.home.homeDirectory}/.local/share/volta";
     };
   };
 

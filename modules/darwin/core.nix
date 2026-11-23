@@ -29,8 +29,8 @@ in {
       alacritty
       ghostty-bin
       ncurses
+      proto
       reattach-to-user-namespace
-      volta
       uv
     ];
 

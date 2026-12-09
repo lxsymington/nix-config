@@ -62,7 +62,6 @@ in {
       nil
       nixd
       pandoc
-      pcre
       pinentry-tty
       pkg-config
       repomix

@@ -9,6 +9,7 @@
   inherit (inputs.nix-index-database.homeModules) nix-index;
   GOPATH = "${config.home.homeDirectory}/go";
   GOBIN = "${GOPATH}/bin";
+  protoHome = "${config.xdg.dataHome}/proto";
 in {
   manual.manpages.enable = true;
 
@@ -87,7 +88,7 @@ in {
     };
 
     sessionPath = [
-      "${config.home.homeDirectory}/.proto/tools/node/globals/bin"
+      "${protoHome}/tools/node/globals/bin"
       "${config.home.homeDirectory}/${GOBIN}"
       "${config.home.homeDirectory}/.local/bin"
     ];
@@ -96,6 +97,7 @@ in {
       EDITOR = "nvim";
       HISTTIMEFORMAT = "%F %T ";
       MANPAGER = "nvim +Man!";
+      PROTO_HOME = protoHome;
     };
   };
 
